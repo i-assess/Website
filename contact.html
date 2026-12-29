@@ -3,48 +3,70 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#98bede">
         <link rel="icon" type="image/x-icon" href="favicon.ico">
-        <title>I-Assess</title>
+        <title>I-Assess | Contact</title>
         <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
     </head>
     <body>
-        <header>
-            <nav class="navbar">
-                <img class="logo" src="logo.png" alt="I-Assess" width="256" height="75">
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <a class="brand-link" href="index.html" aria-label="I-Assess home">
+                    <img class="logo" src="logo.png" alt="I-Assess" width="256" height="75">
+                </a>
                 <ul>
                     <li>
                         <a class="navbar-link" href="index.html">
-                            <img class="navbar-icon" src="home.svg" alt="Home">
+                            <img class="navbar-icon" src="home.svg" alt="">
                             <span class="navbar-label">Home</span>
                         </a>
                     </li>
                     <li>
                         <a class="navbar-link active" href="contact.html" aria-current="page">
-                            <img class="navbar-icon" src="contact-fill.svg" alt="Contact">
+                            <img class="navbar-icon" src="contact-fill.svg" alt="">
                             <span class="navbar-label">Contact</span>
                         </a>
                     </li>
                 </ul>
-                <img class="navbanner" src="navbanner.png" alt="Banner" width="750" height="75">
+                <img class="navbanner" src="navbanner.png" alt="" width="750" height="75">
             </nav>
         </header>
-            <footer class="footer-credit-bar">
-        <div class="footer-credit" >
-            This Site Was Designed And Created By 
-            <a class="footer-credit-links" href="https://github.com/AdalieXO">Adi</a> 
-            And Is Licensed Under
-            <a class="footer-credit-links" href="https://github.com/i-assess/Website/blob/main/LICENSE.txt">GPL-3.0.</a> 
-        </div>
-        <div class="footer-credit" >
-            <a class="footer-credit-links" href="https://sketchfab.com/3d-models/porsche-cayenne-d1fd357faf314607afc39a67d5b4f4f1">Porsche Cayenne</a>
-            by
-            <a class="footer-credit-links" href="https://sketchfab.com/Car2022">Car2022</a>
-            is licensed under
-            <a class="footer-credit-links" href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>.
-        </div>
-    </footer>
-    <footer class="footer-disclaimer">
-        <p>Disclaimer: This site is in no way associated with <a class="footer-credit-links" href="https://audatex.co.uk/">Audetex</a> or its partners</p>
-    </footer>
-    </body>  
+
+        <main class="contact-main">
+            <section class="contact-intro">
+                <h1>Need Image Assessing?</h1>
+                <p>Get in touch to discuss availability or just ask a question!</p>
+            </section>
+            <section class="contact-details" aria-label="Contact details">
+                <a class="contact-method" href="mailto:hello@example.com">
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">hello@example.com</span>
+                    <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="contact-method" href="tel:+440000000000">
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value">+44 (0) 0000 000000</span>
+                    <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+                <div class="contact-method contact-location">
+                    <span class="contact-label">Availability</span>
+                    <span class="contact-value">once every sometimes</span>
+                </div>
+            </section>
+            <section class="quick-help">
+                <div>
+                    <h2>Or simply fill in the form.</h2>
+                </div>
+                <a class="button button-dark" href="https://forms.google.com/" target="_blank" rel="noopener noreferrer">Open the Form <span aria-hidden="true">↗</span></a>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span>© I-Assess</span>
+            <span>This site is not associated with Audatex or its partners.</span>
+            <span>Licensed under <a href="https://github.com/i-assess/Website/blob/main/LICENSE.txt">GPL-3.0</a></span>
+            <a class="footer-credit" href="https://github.com/adaliexo">Created By: Adi</a>
+        </footer>
+    </body>
 </html>

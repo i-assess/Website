@@ -316,7 +316,6 @@ function init() {
 
     renderer.render(scene, camera);
     updateResetColour(performance.now());
-    updateResetContrast(performance.now());
   }
 
   function startAnimation() {

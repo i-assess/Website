@@ -1,94 +1,81 @@
-const carousel = document.querySelector(".image-carousel");
-const track = document.querySelector(".image-carousel-track");
-const images = track ? Array.from(track.querySelectorAll("img")) : [];
+const header = document.querySelector(".site-header");
 
-if (carousel && track && images.length > 0) {
-  let rotation = 0;
-  let dragStartX = 0;
-  let dragStartRotation = 0;
-  let isDragging = false;
-  let lastFrameTime = performance.now();
-  let carouselSize = 0;
+if (header) {
+  let previousScrollY = window.scrollY;
+  let scheduled = false;
 
-  const updateSize = () => {
-    const cardWidth = images[0].getBoundingClientRect().width;
-    const halfTurnSpacing = cardWidth * 1.08;
-    const countBasedRadius = halfTurnSpacing / (2 * Math.sin(Math.PI / images.length));
-    carouselSize = Math.max(cardWidth * 1.2, Math.min(countBasedRadius, window.innerWidth * 0.42));
+  const updateHeader = () => {
+    const currentScrollY = window.scrollY;
+    const scrollingDown = currentScrollY > previousScrollY;
+    const hasFocusedNavigation = header.contains(document.activeElement);
+
+    if (currentScrollY < 40 || !scrollingDown || hasFocusedNavigation) {
+      header.classList.remove("is-hidden");
+    } else if (currentScrollY > 100) {
+      header.classList.add("is-hidden");
+    }
+
+    previousScrollY = currentScrollY;
+    scheduled = false;
   };
 
-  const updateCarousel = () => {
-    const radiusX = carouselSize;
-    const radiusZ = Math.max(100, Math.min(carouselSize * 0.22, 180));
-    const angleStep = 360 / images.length;
+  window.addEventListener("scroll", () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updateHeader);
+  }, { passive: true });
 
-    images.forEach((image, index) => {
-      const angle = index * angleStep + rotation;
-      const angleInRadians = angle * Math.PI / 180;
-      const isOnFrontHalf = Math.cos(angleInRadians) > -0.25;
-      const x = Math.sin(angleInRadians) * radiusX;
-      const z = Math.cos(angleInRadians) * radiusZ;
-      const scale = 0.82 + Math.max(0, Math.cos(angleInRadians)) * 0.18;
-      const fade = Math.min(1, Math.max(0, (0.25 + Math.cos(angleInRadians)) * 3));
+  header.addEventListener("focusin", () => {
+    header.classList.remove("is-hidden");
+  });
+}
 
-      image.style.transform = `translate(-50%, -50%) translate3d(${x}px, 0, ${z}px) scale(${scale})`;
-      image.style.filter = `brightness(${0.68 + Math.max(0, Math.cos(angleInRadians)) * 0.32})`;
-      image.style.opacity = isOnFrontHalf ? String(fade) : "0";
-      image.style.pointerEvents = isOnFrontHalf ? "auto" : "none";
-      image.style.zIndex = String(Math.round(Math.max(0, Math.cos(angleInRadians)) * 100));
+const slideshow = document.querySelector("[data-image-slideshow]");
+
+if (slideshow) {
+  const slides = Array.from(slideshow.querySelectorAll(".slideshow-slide"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeIndex = 0;
+  let intervalId = 0;
+
+  const showSlide = (nextIndex) => {
+    activeIndex = (nextIndex + slides.length) % slides.length;
+
+    slides.forEach((slide, index) => {
+      const isActive = index === activeIndex;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
     });
   };
 
-  const animate = (time) => {
-    const elapsed = time - lastFrameTime;
-    lastFrameTime = time;
-
-    if (!isDragging && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      rotation -= elapsed * 0.018;
-      updateCarousel();
-    }
-
-    requestAnimationFrame(animate);
+  const stop = () => {
+    if (!intervalId) return;
+    window.clearInterval(intervalId);
+    intervalId = 0;
   };
 
-  carousel.addEventListener("pointerdown", (event) => {
-    isDragging = true;
-    dragStartX = event.clientX;
-    dragStartRotation = rotation;
-    carousel.classList.add("is-dragging");
-    carousel.setPointerCapture(event.pointerId);
-  });
+  const start = () => {
+    if (
+      intervalId ||
+      document.hidden ||
+      reducedMotion.matches ||
+      slides.length < 2
+    ) return;
 
-  carousel.addEventListener("pointermove", (event) => {
-    if (!isDragging) {
-      return;
-    }
-
-    rotation = dragStartRotation + (event.clientX - dragStartX) * 0.35;
-    updateCarousel();
-  });
-
-  const stopDragging = (event) => {
-    if (!isDragging) {
-      return;
-    }
-
-    isDragging = false;
-    carousel.classList.remove("is-dragging");
-
-    if (carousel.hasPointerCapture(event.pointerId)) {
-      carousel.releasePointerCapture(event.pointerId);
-    }
+    intervalId = window.setInterval(() => {
+      showSlide(activeIndex + 1);
+    }, 8000);
   };
 
-  carousel.addEventListener("pointerup", stopDragging);
-  carousel.addEventListener("pointercancel", stopDragging);
-  window.addEventListener("resize", () => {
-    updateSize();
-    updateCarousel();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
   });
 
-  updateSize();
-  updateCarousel();
-  requestAnimationFrame(animate);
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) stop();
+    else start();
+  });
+
+  start();
 }

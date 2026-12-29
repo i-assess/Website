@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title description">
+  <title id="title">Vehicle assessment placeholder</title>
+  <desc id="description">A blue-grey studio illustration of a modern vehicle in profile.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#6f8594"/>
+      <stop offset="1" stop-color="#344b5c"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d5e0e5"/>
+      <stop offset=".5" stop-color="#7e9aaa"/>
+      <stop offset="1" stop-color="#465d6c"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#687a83"/>
+      <stop offset="1" stop-color="#263b49"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#wall)"/>
+  <path d="M0 626h900v474H0z" fill="url(#floor)"/>
+  <path d="M70 203h760M70 222h570M70 242h430" fill="none" stroke="#dce8ed" stroke-opacity=".13" stroke-width="2"/>
+  <path d="M0 773h900M0 891h900M111 626v474M785 626v474" fill="none" stroke="#dce8ed" stroke-opacity=".11" stroke-width="2"/>
+  <ellipse cx="474" cy="748" rx="341" ry="42" fill="#172a36" fill-opacity=".4"/>
+  <path d="m108 700 29-78 102-23 96-121c25-31 60-47 101-49l169-4c40 0 78 17 106 48l98 111 53 24 11 96-28 34H139z" fill="url(#body)" stroke="#dbe6e9" stroke-opacity=".72" stroke-width="5"/>
+  <path d="m363 495-91 104 177 1-1-143h-31c-22 0-40 12-54 38Zm108-38v144l185-2-75-95c-18-28-39-43-70-46z" fill="#29414f" stroke="#b8ccd5" stroke-opacity=".66" stroke-width="4"/>
+  <path d="m257 608 382-2M147 677l98-3m494-11 78 8" fill="none" stroke="#e9f1f3" stroke-opacity=".7" stroke-width="4"/>
+  <path d="m148 670 55-2-7 30-58 2zm638 0 52 4 5 29-58-4z" fill="#e8c89f"/>
+  <path d="M281 688h345" stroke="#293e4c" stroke-width="5"/>
+  <circle cx="266" cy="705" r="59" fill="#17232b"/>
+  <circle cx="266" cy="705" r="32" fill="#aebbc0"/>
+  <circle cx="266" cy="705" r="13" fill="#536976"/>
+  <circle cx="686" cy="705" r="59" fill="#17232b"/>
+  <circle cx="686" cy="705" r="32" fill="#aebbc0"/>
+  <circle cx="686" cy="705" r="13" fill="#536976"/>
+  <path d="M129 808h642M205 849h476" stroke="#dce8ed" stroke-opacity=".15" stroke-width="2"/>
+  <text x="70" y="1010" fill="#f3f6f7" fill-opacity=".68" font-family="Arial, sans-serif" font-size="17" letter-spacing="5">IMAGE PLACEHOLDER</text>
+</svg>
